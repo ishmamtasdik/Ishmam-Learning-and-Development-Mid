@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L&D Interactive Quiz</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #1e3a8a;
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      margin-top: 40px;
+      margin-bottom: 20px;
+      padding: 14px;
+      background: #dbeafe;
+      border-left: 6px solid #2563eb;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    .question-card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .question {
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .options label {
+      display: block;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .options label:hover {
+      background: #e0f2fe;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      margin-top: 30px;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .result {
+      margin-top: 30px;
+      padding: 20px;
+      background: #dcfce7;
+      border-left: 6px solid #16a34a;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      display: none;
+    }
+
+    .correct {
+      background: #dcfce7 !important;
+      border: 2px solid #16a34a;
+    }
+
+    .wrong {
+      background: #fee2e2 !important;
+      border: 2px solid #dc2626;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📘 Learning & Development Interactive Quiz</h1>
+    <p>75 MCQs | Interactive Practice Website</p>
+  </header>
+
+  <div class="container" id="quiz-container"></div>
+
+  <div class="container">
+    <button class="submit-btn" onclick="submitQuiz()">Submit Quiz 🚀</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <footer>
+    Built for L&D Mid Preparation 🎯
+  </footer>
+
+  <script>
+    const quizData = [
+      {
+        section: "Introduction to Learning and Development",
+        questions: [
+          {
+            q: "What is the primary objective of Learning and Development (L&D)?",
+            options: ["Reduce employee salaries", "Improve employee skills and capabilities", "Increase taxes", "Eliminate teamwork"],
+            answer: 1
+          },
+          {
+            q: "Which function focuses on improving employee skills through structured efforts?",
+            options: ["Marketing", "Finance", "Learning and Development", "Procurement"],
+            answer: 2
+          },
+          {
+            q: "Strategic learning creates:",
+            options: ["Competitive advantage", "Employee conflict", "Financial crisis", "Product shortages"],
+            answer: 0
+          },
+          {
+            q: "Training is generally:",
+            options: ["Continuous and lifelong", "Broad and growth focused", "Short term and skill specific", "Unstructured"],
+            answer: 2
+          },
+          {
+            q: "Who introduced the concept of the Learning Organization?",
+            options: ["Malcolm Knowles", "David Kolb", "Peter Senge", "B.F. Skinner"],
+            answer: 2
+          },
+          {
+            q: "Which company is famous for its Kaizen culture?",
+            options: ["Google", "Microsoft", "Toyota", "Apple"],
+            answer: 2
+          },
+          {
+            q: "Google’s learning culture encourages employees to:",
+            options: ["Avoid experimentation", "Learn from failure", "Ignore innovation", "Focus only on rules"],
+            answer: 1
+          },
+          {
+            q: "Employees who grow in organizations are more likely to:",
+            options: ["Leave immediately", "Stay longer", "Avoid teamwork", "Resist learning"],
+            answer: 1
+          },
+          {
+            q: "L&D bridges the:",
+            options: ["Political gap", "Skills gap", "Tax gap", "Currency gap"],
+            answer: 1
+          },
+          {
+            q: "HR leaders identify skill gaps through:",
+            options: ["Market surveys only", "Training needs analysis", "Export planning", "Customer complaints"],
+            answer: 1
+          },
+          {
+            q: "OD without L&D leads to:",
+            options: ["Great execution capability", "Great vision but poor execution", "Better innovation", "Improved sales only"],
+            answer: 1
+          },
+          {
+            q: "Which discipline of Senge focuses on collaborative knowledge sharing?",
+            options: ["Systems Thinking", "Team Learning", "Personal Mastery", "Shared Vision"],
+            answer: 1
+          },
+          {
+            q: "Which HR function brings talent into the organization?",
+            options: ["Compensation", "Recruitment & Selection", "Leadership coaching", "Payroll"],
+            answer: 1
+          },
+          {
+            q: "Learning is mainly focused on:",
+            options: ["Immediate compliance", "Long term growth", "Auditing", "Payroll systems"],
+            answer: 1
+          },
+          {
+            q: "Satya Nadella shifted Microsoft’s culture toward:",
+            options: ["Know it all", "Punish mistakes", "Learn it all", "Work alone"],
+            answer: 2
+          },
+          {
+            q: "Which is NOT a strategic outcome of L&D?",
+            options: ["Improve innovation", "Increase productivity", "Reduce adaptability", "Build leadership pipelines"],
+            answer: 2
+          },
+          {
+            q: "In Bangladesh, which sector needs digital banking and leadership skills?",
+            options: ["Garments", "Steel", "Banking & Tech", "Agriculture"],
+            answer: 2
+          },
+          {
+            q: "Which framework is used to measure training ROI?",
+            options: ["Porter’s Five Forces", "Kirkpatrick’s 4 Levels", "SWOT", "PESTEL"],
+            answer: 1
+          },
+          {
+            q: "Modern organizations emphasize:",
+            options: ["One time training", "Continuous learning culture", "Punishment systems", "Isolation"],
+            answer: 1
+          },
+          {
+            q: "HCD without OD results in:",
+            options: ["Clear execution", "Hiring brilliant people into a broken system", "Better teamwork", "Faster promotions"],
+            answer: 1
+          },
+          {
+            q: "L&D without HCD means:",
+            options: ["Employees receive needed skills", "Perfect alignment", "People are trained on unnecessary skills", "Leadership improves"],
+            answer: 2
+          },
+          {
+            q: "Which company is associated with Growth Mindset culture?",
+            options: ["Toyota", "Microsoft", "IBM", "Meta"],
+            answer: 1
+          },
+          {
+            q: "Strategic Learning equals:",
+            options: ["Competitive advantage", "Market failure", "Employee turnover", "Punishment"],
+            answer: 0
+          },
+          {
+            q: "Which area does L&D help improve?",
+            options: ["Innovation", "Taxation", "Inflation", "Politics"],
+            answer: 0
+          },
+          {
+            q: "Learning organizations adapt to:",
+            options: ["No change", "Slow growth", "Change quickly", "Isolation"],
+            answer: 2
+          }
+        ]
+      },
+      {
+        section: "Theoretical Foundations of Learning",
+        questions: [
+          {
+            q: "Behaviorism focuses on:",
+            options: ["Rewards and reinforcement", "Emotions", "Culture only", "Finance"],
+            answer: 0
+          },
+          {
+            q: "Who is associated with classical conditioning?",
+            options: ["Piaget", "Kolb", "Pavlov", "Knowles"],
+            answer: 2
+          },
+          {
+            q: "Salesforce uses which learning principle through commissions?",
+            options: ["Constructivism", "Cognitivism", "Behaviorism", "Humanism"],
+            answer: 2
+          },
+          {
+            q: "Cognitivism views the brain as a:",
+            options: ["Storage box", "Punishment machine", "Information processing system", "Social network"],
+            answer: 2
+          },
+          {
+            q: "Which thinker is associated with Cognitivism?",
+            options: ["Bruner", "Skinner", "Knowles", "Watson"],
+            answer: 0
+          },
+          {
+            q: "Constructivism states learners:",
+            options: ["Passively receive knowledge", "Build their own understanding", "Learn through punishment", "Ignore collaboration"],
+            answer: 1
+          },
+          {
+            q: "Harvard Business School case debates are examples of:",
+            options: ["Constructivism", "Punishment learning", "Financial learning", "Automation learning"],
+            answer: 0
+          },
+          {
+            q: "Andragogy refers to:",
+            options: ["Child learning theory", "Adult learning theory", "Animal learning theory", "Technical learning"],
+            answer: 1
+          },
+          {
+            q: "Malcolm Knowles is associated with:",
+            options: ["Constructivism", "Andragogy", "Behaviorism", "Systems thinking"],
+            answer: 1
+          },
+          {
+            q: "Adults learn best when training has:",
+            options: ["Immediate value", "Long speeches", "No relevance", "Strict punishment"],
+            answer: 0
+          },
+          {
+            q: "Kolb’s theory is called:",
+            options: ["Social Learning Theory", "Experiential Learning Cycle", "Scientific Theory", "Behavioral Loop"],
+            answer: 1
+          },
+          {
+            q: "The first stage of Kolb’s Cycle is:",
+            options: ["Reflective Observation", "Active Experimentation", "Concrete Experience", "Conditioning"],
+            answer: 2
+          },
+          {
+            q: "Applying lessons in a new situation is known as:",
+            options: ["Reflection", "Conditioning", "Active Experimentation", "Memorization"],
+            answer: 2
+          },
+          {
+            q: "Which theory is best for leadership simulations?",
+            options: ["Behaviorism", "Experiential Learning", "Scientific management", "Bureaucracy"],
+            answer: 1
+          },
+          {
+            q: "Which theory emphasizes rewards and punishment?",
+            options: ["Cognitivism", "Constructivism", "Behaviorism", "Andragogy"],
+            answer: 2
+          },
+          {
+            q: "Modern organizations usually:",
+            options: ["Use one theory", "Avoid theories", "Blend multiple learning theories", "Depend only on punishment"],
+            answer: 2
+          },
+          {
+            q: "Pavlov’s experiment involved:",
+            options: ["Cats", "Dogs", "Birds", "Monkeys"],
+            answer: 1
+          },
+          {
+            q: "Cognitivism emphasizes:",
+            options: ["Memorization only", "Mental processing and understanding", "Punishment", "Hierarchy"],
+            answer: 1
+          },
+          {
+            q: "Adults prefer learning that is:",
+            options: ["Abstract", "Problem centered", "Random", "Irrelevant"],
+            answer: 1
+          },
+          {
+            q: "Which theory is best suited for innovation and teamwork?",
+            options: ["Constructivism", "Behaviorism", "Punishment theory", "Bureaucratic theory"],
+            answer: 0
+          },
+          {
+            q: "Learning through reinforcement belongs to:",
+            options: ["Behaviorism", "Andragogy", "Constructivism", "Humanism"],
+            answer: 0
+          },
+          {
+            q: "McKinsey Academy uses training modules based on:",
+            options: ["Behaviorism", "Cognitivism", "Punishment theory", "Biology"],
+            answer: 1
+          },
+          {
+            q: "Which theory says learners actively build knowledge?",
+            options: ["Behaviorism", "Constructivism", "Taylorism", "Classical conditioning"],
+            answer: 1
+          },
+          {
+            q: "Which stage involves reflecting on what happened?",
+            options: ["Concrete Experience", "Reflective Observation", "Experimentation", "Conditioning"],
+            answer: 1
+          },
+          {
+            q: "Adults are motivated when they can:",
+            options: ["Apply learning immediately", "Avoid practice", "Memorize theory only", "Ignore problems"],
+            answer: 0
+          }
+        ]
+      },
+      {
+        section: "Why Strategic L&D Matters",
+        questions: [
+          {
+            q: "Traditional L&D was mainly:",
+            options: ["Business critical", "Training focused", "Technology focused", "Innovation driven"],
+            answer: 1
+          },
+          {
+            q: "Strategic L&D is measured by:",
+            options: ["Attendance only", "Headcount only", "Business KPIs and ROI", "Employee age"],
+            answer: 2
+          },
+          {
+            q: "Strategic L&D is directly linked to:",
+            options: ["Entertainment", "Strategic objectives", "Random learning", "Politics"],
+            answer: 1
+          },
+          {
+            q: "According to McKinsey, L&D is about:",
+            options: ["Organizing events", "Building capabilities for business results", "Paperwork", "Hiring only"],
+            answer: 1
+          },
+          {
+            q: "The first step in linking L&D with business strategy is:",
+            options: ["Measuring ROI", "Understanding business strategy", "Hiring employees", "Payroll"],
+            answer: 1
+          },
+          {
+            q: "Expanding markets and exports are part of:",
+            options: ["Growth strategy", "Operational strategy", "Punishment strategy", "Downsizing"],
+            answer: 0
+          },
+          {
+            q: "Digital transformation requires:",
+            options: ["Data analysis and tech skills", "Manual paperwork", "Farming expertise", "Political knowledge"],
+            answer: 0
+          },
+          {
+            q: "Which company example was used for Industry 4.0 automation skills?",
+            options: ["GPH Ispat", "Toyota", "IBM", "Amazon"],
+            answer: 0
+          },
+          {
+            q: "Strategic L&D should measure:",
+            options: ["Training chairs", "Productivity and sales growth", "Employee birthdays", "Decoration quality"],
+            answer: 1
+          },
+          {
+            q: "Competency consists of:",
+            options: ["Knowledge only", "Skills only", "Knowledge, Skills, Abilities, and Behaviors", "Technology only"],
+            answer: 2
+          },
+          {
+            q: "Communication and teamwork are examples of:",
+            options: ["Functional competencies", "Leadership competencies", "Core competencies", "Technical competencies"],
+            answer: 2
+          },
+          {
+            q: "Strategic thinking is a:",
+            options: ["Core competency", "Leadership competency", "Technical competency", "Legal competency"],
+            answer: 1
+          },
+          {
+            q: "A gap analysis identifies:",
+            options: ["Birthdays", "Skill deficiencies", "Expenses", "Tax rates"],
+            answer: 1
+          },
+          {
+            q: "Which framework identifies skills and behaviors needed for success?",
+            options: ["Capability framework", "Supply chain framework", "Accounting framework", "Marketing framework"],
+            answer: 0
+          },
+          {
+            q: "Which proficiency level represents expert capability?",
+            options: ["Level 1", "Level 2", "Level 3", "Level 4"],
+            answer: 3
+          },
+          {
+            q: "Kirkpatrick Level 1 measures:",
+            options: ["Reaction", "Profitability", "Recruitment", "Technology"],
+            answer: 0
+          },
+          {
+            q: "Kirkpatrick Level 4 measures:",
+            options: ["Attendance", "Business outcomes", "Employee age", "Personality"],
+            answer: 1
+          },
+          {
+            q: "Which model adds ROI as Level 5?",
+            options: ["Maslow", "Phillips ROI Model", "Herzberg", "Porter"],
+            answer: 1
+          },
+          {
+            q: "ROI is calculated by:",
+            options: ["Revenue ÷ Sales", "Net Benefits ÷ Training Cost × 100", "Profit × Employees", "Cost ÷ Attendance"],
+            answer: 1
+          },
+          {
+            q: "Unilever Bangladesh focused on building:",
+            options: ["Leadership pipeline", "Export taxes", "Advertising agencies", "Political influence"],
+            answer: 0
+          },
+          {
+            q: "HR should act as a:",
+            options: ["Payroll clerk", "Strategic partner", "Security guard", "Event organizer only"],
+            answer: 1
+          },
+          {
+            q: "Which is a common mistake in L&D?",
+            options: ["Measuring impact", "Aligning with business needs", "One size fits all training", "Competency mapping"],
+            answer: 2
+          },
+          {
+            q: "Operational strategy focuses on:",
+            options: ["Efficiency and cost reduction", "International politics", "Employee birthdays", "Entertainment"],
+            answer: 0
+          },
+          {
+            q: "Finance competency includes:",
+            options: ["Financial analysis", "Graphic design", "Safety drills", "Export law only"],
+            answer: 0
+          },
+          {
+            q: "HR analytics support:",
+            options: ["Data driven decisions", "Random hiring", "Ignoring ROI", "Reducing learning"],
+            answer: 0
+          }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("quiz-container");
+    let questionCounter = 1;
+
+    quizData.forEach((sectionData, sectionIndex) => {
+      const sectionTitle = document.createElement("div");
+      sectionTitle.className = "section-title";
+      sectionTitle.innerText = sectionData.section;
+      container.appendChild(sectionTitle);
+
+      sectionData.questions.forEach((questionData, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const question = document.createElement("div");
+        question.className = "question";
+        question.innerText = `${questionCounter}. ${questionData.q}`;
+
+        const options = document.createElement("div");
+        options.className = "options";
+
+        questionData.options.forEach((option, optIndex) => {
+          const label = document.createElement("label");
+          label.innerHTML = `
+            <input type="radio" name="q${questionCounter}" value="${optIndex}">
+            ${String.fromCharCode(65 + optIndex)}. ${option}
+          `;
+          options.appendChild(label);
+        });
+
+        card.appendChild(question);
+        card.appendChild(options);
+        container.appendChild(card);
+
+        questionCounter++;
+      });
+    });
+
+    function submitQuiz() {
+      let score = 0;
+      let currentQuestion = 1;
+
+      quizData.forEach(section => {
+        section.questions.forEach(question => {
+          const selected = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+          const labels = document.querySelectorAll(`input[name="q${currentQuestion}"]`);
+
+          labels.forEach((radio, index) => {
+            radio.parentElement.classList.remove("correct", "wrong");
+
+            if (index === question.answer) {
+              radio.parentElement.classList.add("correct");
+            }
+          });
+
+          if (selected) {
+            if (parseInt(selected.value) === question.answer) {
+              score++;
+            } else {
+              selected.parentElement.classList.add("wrong");
+            }
+          }
+
+          currentQuestion++;
+        });
+      });
+
+      const result = document.getElementById("result");
+      result.style.display = "block";
+      result.innerHTML = `🎉 You scored <strong>${score} / 75</strong>`;
+
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
